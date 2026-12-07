@@ -39,3 +39,10 @@ The resulting image is consumed by
 as a sidecar in front of metrics endpoints (Alertmanager, the MCOA addon manager,
 kube-state-metrics, node-exporter) and as the authorization gate in front of the
 managed-cluster Prometheus API.
+
+## Image tags
+
+`quay.io/stolostron/kube-rbac-proxy:latest-5.1` is refreshed by the
+`latest-image-mirror` postsubmit job on every push to this branch (see
+[openshift/release#89912](https://github.com/openshift/release/pull/89912)).
+
