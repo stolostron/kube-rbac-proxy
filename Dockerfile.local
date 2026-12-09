@@ -3,7 +3,7 @@
 # This file builds the same source from the submodule using public images so the
 # result can be loaded straight into a kind cluster.
 
-FROM golang:1.26 AS builder
+FROM golang:1.27 AS builder
 
 WORKDIR /workspace
 
