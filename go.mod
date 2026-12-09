@@ -70,4 +70,7 @@ require (
 	sigs.k8s.io/yaml v1.2.0 // indirect
 )
 
-replace gopkg.in/square/go-jose.v2 => github.com/go-jose/go-jose v2.6.3+incompatible
+replace (
+	gopkg.in/go-jose/go-jose.v2 => github.com/redhat-chai-bot/go-jose_go-jose v0.0.0-20261209152925-a032f2a90091
+	gopkg.in/square/go-jose.v2 => github.com/redhat-chai-bot/square_go-jose v0.0.0-20261209153624-ec38f285fa5a
+)
