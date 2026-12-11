@@ -9,10 +9,10 @@ require (
 	github.com/spf13/pflag v1.0.5
 	golang.org/x/net v0.58.0
 	gopkg.in/yaml.v2 v2.3.0
-	k8s.io/api v0.19.2
-	k8s.io/apimachinery v0.19.2
+	k8s.io/api v0.19.6
+	k8s.io/apimachinery v0.19.6
 	k8s.io/apiserver v0.19.2
-	k8s.io/client-go v0.19.2
+	k8s.io/client-go v0.19.6
 	k8s.io/component-base v0.19.2
 	k8s.io/klog/v2 v2.140.0
 )
