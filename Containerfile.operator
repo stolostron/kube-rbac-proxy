@@ -1,7 +1,7 @@
 # Copyright Contributors to the Open Cluster Management project
 # Licensed under the Apache License 2.0
 
-FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.26-rhel9 AS builder
+FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.27-rhel9 AS builder
 
 WORKDIR /workspace
 
@@ -11,11 +11,10 @@ WORKDIR /workspace
 COPY openshift-kube-rbac-proxy/ .
 
 # The upstream repository commits its vendor/ directory, so -mod=vendor keeps the
-# build fully offline and hermetic-safe. CGO_ENABLED=1 is required for the
-# FIPS-validated crypto backend provided by the ART golang builder.
+# build fully offline and hermetic-safe.
 # The -X flags are the subset of upstream's Makefile ldflags that survive losing
 # the .git directory; gitCommit is omitted because COPY does not carry it.
-RUN CGO_ENABLED=1 GOEXPERIMENT=strictfipsruntime GOFLAGS="" go build \
+RUN GOFIPS140=v1.26.0 GOFLAGS="" go build \
     -mod=vendor \
     --installsuffix cgo \
     -ldflags "-X k8s.io/component-base/version.gitVersion=$(cat VERSION) -X k8s.io/component-base/version/verflag.programName=kube-rbac-proxy" \
